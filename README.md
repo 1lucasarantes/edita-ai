@@ -41,7 +41,7 @@ flowchart LR
 ## Quick Start (5 passos)
 
 ```bash
-git clone https://github.com/1newsgamee/edita-ai.git
+git clone https://github.com/1lucasarantes/edita-ai.git
 cd edita-ai
 ```
 

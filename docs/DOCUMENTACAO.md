@@ -180,7 +180,7 @@ python scripts/contact_sheet.py ./projetos/<slug>/renders/<nome>.mp4 ./projetos/
 
 O repositório é público! Basta enviar o link para o seu amigo clonar direto:
 ```bash
-git clone https://github.com/1newsgamee/edita-ai.git
+git clone https://github.com/1lucasarantes/edita-ai.git
 cd edita-ai
 ```
 1. Ele segue a seção **Instalação Passo a Passo** acima.
