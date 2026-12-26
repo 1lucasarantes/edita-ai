@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .rec {
+      position: absolute; top: 82px; left: 72px;
+      display: flex; align-items: center; gap: 14px;
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 28px; color: #A8B0B8; letter-spacing: 0.08em;
+    }
+    .dot {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #FF3B30;
+      box-shadow: 0 0 14px #FF3B30;
+    }
+    .cam {
+      position: absolute; top: 82px; right: 72px;
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 24px; color: #71717A; letter-spacing: 0.08em;
+    }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920">
+    <div class="rec"><span id="rec-dot" class="dot"></span><span>REC</span><span id="tc">00:00:00:00</span></div>
+    <div class="cam">CAM #01</div>
+  </div>
+  <script type="module">
+    import { formatTimecode, isRecBlinkOn } from "./shared/fx.js";
+    const dot = document.getElementById("rec-dot");
+    const tc = document.getElementById("tc");
+    function update(t) {
+      dot.style.opacity = isRecBlinkOn(t) ? "1" : "0.18";
+      tc.textContent = formatTimecode(t, 30);
+    }
+    update(0);
+    window.addEventListener("hf-seek", (e) => update(Number(e.detail?.time ?? 0)));
+    window.__timelines = window.__timelines || {};
+    window.__timelines["hud"] = gsap.timeline({ paused: true });
+  </script>
+</template>

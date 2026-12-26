@@ -1,0 +1,22 @@
+{
+  "projeto": "Episódio Exemplo (2D Ilustrado / Anime / HQ / Motion)",
+  "provedor_padrao": "voicestudio",
+  "politica": "Nunca armazene API keys neste arquivo. Use variáveis de ambiente (.env).",
+  "personagens": {
+    "narrador": {
+      "nome": "Narrador",
+      "papel": "Contador de histórias caloroso e envolvente",
+      "atempo": 1.02,
+      "voicestudio": {
+        "ref_audio": "assets/vozes/refs/narrador_ref.wav",
+        "ref_text": "Naquela tarde chuvosa, uma carta antiga caiu da estante.",
+        "velocidade": 1.0
+      },
+      "elevenlabs": {
+        "voice_id": "SEU_VOICE_ID_AQUI",
+        "modelo_final": "eleven_v4",
+        "modelo_teste": "eleven_flash_v2_5"
+      }
+    }
+  }
+}

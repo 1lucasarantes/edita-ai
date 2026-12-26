@@ -1,0 +1,59 @@
+{
+  "projeto": "Episódio Exemplo (3D Cúbico)",
+  "provedor_padrao": "voicestudio",
+  "politica": "Nunca armazene API keys neste arquivo. Use variáveis de ambiente (.env).",
+  "personagens": {
+    "leo": {
+      "nome": "Leo",
+      "papel": "Protagonista",
+      "atempo": 1.12,
+      "voicestudio": {
+        "ref_audio": "assets/vozes/refs/leo_ref.wav",
+        "ref_text": "Oi, eu sou o Leo e vou contar o que aconteceu ontem.",
+        "velocidade": 1.05
+      },
+      "elevenlabs": {
+        "voice_id": "SEU_VOICE_ID_AQUI",
+        "modelo_final": "eleven_v4",
+        "modelo_teste": "eleven_flash_v2_5"
+      },
+      "visual_3d": {
+        "scale": 1.0,
+        "shirtHex": "#2563EB",
+        "shirtPocketHex": "#1D4ED8",
+        "pantsHex": "#1F2937",
+        "hairStyle": "fringe",
+        "hairHex": "#3B2314",
+        "skinHex": "#F1C29B",
+        "outfitType": "hoodie"
+      }
+    },
+    "nina": {
+      "nome": "Nina",
+      "papel": "Coadjuvante",
+      "atempo": 1.0,
+      "voicestudio": {
+        "ref_audio": "assets/vozes/refs/nina_ref.wav",
+        "ref_text": "Acho que você esqueceu de ler a última linha.",
+        "velocidade": 1.0
+      },
+      "elevenlabs": {
+        "voice_id": "SEU_VOICE_ID_AQUI",
+        "modelo_final": "eleven_v4",
+        "modelo_teste": "eleven_flash_v2_5"
+      },
+      "visual_3d": {
+        "scale": 0.96,
+        "shirtHex": "#DB2777",
+        "shirtPocketHex": "#BE185D",
+        "pantsHex": "#1E293B",
+        "hairStyle": "ponytail",
+        "hairHex": "#271710",
+        "skinHex": "#E8B48A",
+        "outfitType": "blouse",
+        "hasEyelashes": true,
+        "lipstickHex": "#BE123C"
+      }
+    }
+  }
+}

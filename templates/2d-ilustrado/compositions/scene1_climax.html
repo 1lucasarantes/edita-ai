@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .quote {
+      position: absolute; top: 680px; left: 100px; right: 100px;
+      text-align: center;
+      font-family: "Georgia", serif; font-style: italic; font-size: 58px;
+      color: #FFFFFF; text-shadow: 0 8px 30px rgba(0, 0, 0, 0.85);
+    }
+  </style>
+  <div id="root" data-composition-id="scene1_climax" data-width="1080" data-height="1920">
+    <div id="q" class="quote">“10 anos no futuro...”</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#q", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }, 0.2);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene1_climax"] = tl;
+  </script>
+</template>

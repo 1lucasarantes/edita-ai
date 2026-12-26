@@ -1,0 +1,10 @@
+# Dependências Python essenciais (pipeline de áudio, Whisper e revisão visual)
+faster-whisper>=1.0.0
+Pillow>=10.0.0
+pydub>=0.25.1
+
+# Opcional: geração de voz gratuita sem GPU (Edge-TTS)
+# edge-tts>=6.1.12
+
+# Nota: VoiceStudio / OmniVoice usa o runtime próprio (PyTorch + CUDA/CPU).
+# Configure VOICESTUDIO_PROJECT no seu .env — veja docs/GUIA-VOZES.md.

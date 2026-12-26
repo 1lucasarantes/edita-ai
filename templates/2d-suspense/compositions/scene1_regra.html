@@ -1,0 +1,34 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .card {
+      position: absolute; top: 280px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .row { display: flex; align-items: center; gap: 22px; }
+    .lbl {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-weight: 900; font-size: 72px; color: #FFFFFF; letter-spacing: 0.06em;
+    }
+    .num {
+      width: 90px; height: 90px; border-radius: 14px; background: #FF3B30;
+      color: #FFFFFF; font-family: "Montserrat", "Arial Black", sans-serif;
+      font-weight: 900; font-size: 58px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 28px rgba(255, 59, 48, 0.55);
+    }
+    .line { height: 6px; width: 420px; background: #FF3B30; transform-origin: left center; }
+  </style>
+  <div id="root" data-composition-id="scene1_regra" data-width="1080" data-height="1920">
+    <div id="card" class="card">
+      <div class="row"><div class="lbl">REGRA</div><div class="num">1</div></div>
+      <div id="uline" class="line"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#card", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.25 }, 0);
+    tl.fromTo("#uline", { scaleX: 0 }, { scaleX: 1, duration: 0.75, ease: "power2.inOut" }, 0.15);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene1_regra"] = tl;
+  </script>
+</template>

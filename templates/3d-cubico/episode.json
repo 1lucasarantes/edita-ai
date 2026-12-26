@@ -1,0 +1,56 @@
+{
+  "id": "cafe-ep01",
+  "titulo": "O Café Que Mudou Tudo",
+  "estilo": "3d-cubico",
+  "formato": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "cor_fundo": "#060b1c",
+  "cor_destaque": "#FACC15",
+  "inicio_lead_s": 0.08,
+  "duracao_final_s": 3.0,
+  "stage": "compositions/stage3d.html",
+  "hud": "compositions/hud_persistente.html",
+  "audio": {
+    "bgm_principal": "bgm_light.mp3",
+    "bgm_virada": "bgm_melancholic.mp3",
+    "cena_virada": "scene1_dialogo"
+  },
+  "cenas": [
+    { "id": "scene0_gancho", "overlay": "compositions/scene0_gancho.html", "titulo": "O Bilhete" },
+    { "id": "scene1_dialogo", "overlay": "compositions/scene1_dialogo.html", "titulo": "A Descoberta" },
+    { "id": "scene2_votacao", "overlay": "compositions/scene2_votacao.html", "titulo": "Escolha", "eh_final": true, "duracao_fixa": 3.0 }
+  ],
+  "falas": [
+    {
+      "id": "leo-01",
+      "personagem": "leo",
+      "cena": "scene0_gancho",
+      "eh_pensamento": true,
+      "pausa_depois": 0.30,
+      "texto": "Eu pedi um café simples. E veio um bilhete embaixo do copo."
+    },
+    {
+      "id": "nina-02",
+      "personagem": "nina",
+      "cena": "scene1_dialogo",
+      "eh_pensamento": false,
+      "pausa_depois": 0.32,
+      "texto": "Se eu fosse você, não ia embora antes de ler o verso."
+    },
+    {
+      "id": "leo-03",
+      "personagem": "leo",
+      "cena": "scene1_dialogo",
+      "eh_pensamento": false,
+      "pausa_depois": 0.45,
+      "texto": "Espera... quem deixou isso aqui? Eu respondo agora ou finjo que não vi?"
+    }
+  ],
+  "sfx": [
+    { "arquivo": "notif.mp3", "na_cena": "scene0_gancho", "offset": 0.10, "duracao": 0.50, "volume": 0.30 },
+    { "arquivo": "whoosh.mp3", "na_cena": "scene1_dialogo", "offset": 0.0, "duracao": 0.30, "volume": 0.24 },
+    { "arquivo": "impact.mp3", "na_cena": "scene2_votacao", "offset": 0.0, "duracao": 0.60, "volume": 0.34 }
+  ]
+}

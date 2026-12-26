@@ -1,0 +1,22 @@
+{
+  "projeto": "Episódio Exemplo (2D Suspense / CRT)",
+  "provedor_padrao": "voicestudio",
+  "politica": "Nunca armazene API keys neste arquivo. Use variáveis de ambiente (.env).",
+  "personagens": {
+    "narrador": {
+      "nome": "Narrador",
+      "papel": "Voz grave em off (estilo arquivo/fita VHS)",
+      "atempo": 0.96,
+      "voicestudio": {
+        "ref_audio": "assets/vozes/refs/narrador_ref.wav",
+        "ref_text": "Se a luz do corredor piscar três vezes, não abra a porta.",
+        "velocidade": 0.95
+      },
+      "elevenlabs": {
+        "voice_id": "SEU_VOICE_ID_AQUI",
+        "modelo_final": "eleven_v4",
+        "modelo_teste": "eleven_flash_v2_5"
+      }
+    }
+  }
+}

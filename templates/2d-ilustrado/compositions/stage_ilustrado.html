@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B1020; }
+    .layer {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      opacity: 0;
+    }
+    .art-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transform-origin: center center;
+    }
+    /* Fallback visual artístico caso o usuário ainda não tenha colocado PNG/JPG em assets/imagens/ */
+    .fallback-a {
+      position: absolute; inset: 0;
+      background: linear-gradient(165deg, #1E293B 0%, #0F172A 52%, #312E81 100%);
+    }
+    .fallback-b {
+      position: absolute; inset: 0;
+      background: linear-gradient(165deg, #451A03 0%, #1C1917 50%, #7C2D12 100%);
+    }
+    .orb {
+      position: absolute; width: 420px; height: 420px; border-radius: 50%;
+      filter: blur(80px); opacity: 0.45;
+    }
+    .vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(6, 10, 20, 0.72) 100%);
+    }
+    #dust { position: absolute; inset: 0; pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="stage" data-width="1080" data-height="1920">
+    <div id="layer-0" class="layer">
+      <div class="fallback-a"><div class="orb" style="background:#F59E0B; top:380px; left:330px;"></div></div>
+      <img id="img-0" class="art-img" src="assets/imagens/cena0.jpg" alt="" onerror="this.style.display='none'" />
+    </div>
+    <div id="layer-1" class="layer">
+      <div class="fallback-b"><div class="orb" style="background:#FBBF24; top:520px; left:280px;"></div></div>
+      <img id="img-1" class="art-img" src="assets/imagens/cena1.jpg" alt="" onerror="this.style.display='none'" />
+    </div>
+    <canvas id="dust" width="1080" height="1920"></canvas>
+    <div class="vignette"></div>
+  </div>
+  <script type="module">
+    import { TIMELINE } from "./shared/episode_timeline.js";
+    import { kenBurnsTransform, createDeterministicParticles } from "./shared/fx.js";
+
+    const layer0 = document.getElementById("layer-0");
+    const layer1 = document.getElementById("layer-1");
+    const img0 = document.getElementById("img-0");
+    const img1 = document.getElementById("img-1");
+    const dustCanvas = document.getElementById("dust");
+    const ctx = dustCanvas.getContext("2d");
+    const particles = createDeterministicParticles(42, 1080, 1920, 55);
+
+    function renderAt(t) {
+      const s0 = TIMELINE.scenes?.[0] || { start: 0, end: 5, duration: 5 };
+      const s1 = TIMELINE.scenes?.[1] || { start: 5, end: 10, duration: 5 };
+
+      const show0 = t < s1.start + 0.4;
+      const show1 = t >= s1.start - 0.1;
+
+      layer0.style.opacity = show0 ? (t >= s1.start ? Math.max(0, 1 - (t - s1.start) / 0.4).toFixed(3) : "1") : "0";
+      layer1.style.opacity = show1 ? Math.min(1, (t - s1.start + 0.1) / 0.45).toFixed(3) : "0";
+
+      img0.style.transform = kenBurnsTransform(t, s0.start, s0.duration, { zoomFrom: 1.04, zoomTo: 1.15, panXTo: -22 });
+      img1.style.transform = kenBurnsTransform(t, s1.start, s1.duration, { zoomFrom: 1.12, zoomTo: 1.03, panXTo: 18 });
+
+      ctx.clearRect(0, 0, 1080, 1920);
+      for (const p of particles) {
+        const y = ((p.y - t * p.speedY) % 1920 + 1920) % 1920;
+        const x = p.x + Math.sin(t * 0.9 + p.phase) * p.driftX;
+        ctx.fillStyle = `rgba(253, 230, 138, ${(p.alpha * 0.55).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    renderAt(0);
+    window.addEventListener("hf-seek", (e) => renderAt(Number(e.detail?.time ?? 0)));
+    window.__timelines = window.__timelines || {};
+    window.__timelines["stage"] = gsap.timeline({ paused: true });
+  </script>
+</template>

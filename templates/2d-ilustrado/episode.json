@@ -1,0 +1,62 @@
+{
+  "id": "sotao-ep01",
+  "titulo": "A Carta no Sótão",
+  "estilo": "2d-ilustrado",
+  "formato": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "cor_fundo": "#0B1020",
+  "cor_destaque": "#FBBF24",
+  "inicio_lead_s": 0.10,
+  "duracao_final_s": 3.0,
+  "stage": "compositions/stage_ilustrado.html",
+  "hud": "compositions/hud_titulo.html",
+  "audio": {
+    "bgm_principal": "bgm_light.mp3",
+    "bgm_virada": "bgm_melancholic.mp3",
+    "cena_virada": "scene1_climax"
+  },
+  "cenas": [
+    {
+      "id": "scene0_abertura",
+      "overlay": "compositions/scene0_abertura.html",
+      "titulo": "O Sótão",
+      "imagem": "assets/imagens/cena0.jpg"
+    },
+    {
+      "id": "scene1_climax",
+      "overlay": "compositions/scene1_climax.html",
+      "titulo": "A Mensagem",
+      "imagem": "assets/imagens/cena1.jpg"
+    },
+    {
+      "id": "scene2_final",
+      "overlay": "compositions/scene2_final.html",
+      "titulo": "Próximo Capítulo",
+      "eh_final": true,
+      "duracao_fixa": 3.0
+    }
+  ],
+  "falas": [
+    {
+      "id": "nar-01",
+      "personagem": "narrador",
+      "cena": "scene0_abertura",
+      "pausa_depois": 0.35,
+      "texto": "Naquela tarde chuvosa, uma carta sem selo caiu da estante mais alta do sótão."
+    },
+    {
+      "id": "nar-02",
+      "personagem": "narrador",
+      "cena": "scene1_climax",
+      "pausa_depois": 0.50,
+      "texto": "Ela tinha a minha letra... mas a data era de dez anos no futuro."
+    }
+  ],
+  "sfx": [
+    { "arquivo": "chime.mp3", "na_cena": "scene0_abertura", "offset": 0.15, "duracao": 0.70, "volume": 0.25 },
+    { "arquivo": "whoosh.mp3", "na_cena": "scene1_climax", "offset": 0.0, "duracao": 0.32, "volume": 0.26 },
+    { "arquivo": "impact.mp3", "na_cena": "scene2_final", "offset": 0.0, "duracao": 0.60, "volume": 0.30 }
+  ]
+}

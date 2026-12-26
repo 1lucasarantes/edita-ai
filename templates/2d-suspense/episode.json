@@ -1,0 +1,43 @@
+{
+  "id": "cabana-ep01",
+  "titulo": "As 3 Regras da Cabana",
+  "estilo": "2d-suspense",
+  "formato": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "cor_fundo": "#050505",
+  "cor_destaque": "#FF3B30",
+  "inicio_lead_s": 0.12,
+  "duracao_final_s": 2.8,
+  "stage": "compositions/stage2d.html",
+  "hud": "compositions/hud_rec.html",
+  "audio": {
+    "bgm_principal": "bgm_suspense.mp3"
+  },
+  "cenas": [
+    { "id": "scene0_gancho", "overlay": "compositions/scene0_gancho.html", "titulo": "Abertura" },
+    { "id": "scene1_regra", "overlay": "compositions/scene1_regra.html", "titulo": "Regra 1" },
+    { "id": "scene2_final", "overlay": "compositions/scene2_final.html", "titulo": "Encerramento", "eh_final": true, "duracao_fixa": 2.8 }
+  ],
+  "falas": [
+    {
+      "id": "nar-01",
+      "personagem": "narrador",
+      "cena": "scene0_gancho",
+      "pausa_depois": 0.55,
+      "texto": "Se você alugar uma cabana na serra e encontrar três regras na geladeira... leia antes de apagar a luz."
+    },
+    {
+      "id": "nar-02",
+      "personagem": "narrador",
+      "cena": "scene1_regra",
+      "pausa_depois": 0.65,
+      "texto": "Regra número um. Se ouvir alguém bater na janela depois das três... não responda. Mesmo que tenha a sua voz."
+    }
+  ],
+  "sfx": [
+    { "arquivo": "sub_boom.mp3", "na_cena": "scene1_regra", "offset": 0.0, "duracao": 1.0, "volume": 0.34 },
+    { "arquivo": "impact.mp3", "na_cena": "scene2_final", "offset": 0.0, "duracao": 0.6, "volume": 0.30 }
+  ]
+}

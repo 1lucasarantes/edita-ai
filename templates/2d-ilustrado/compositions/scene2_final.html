@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0; background: rgba(11, 16, 32, 0.94);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    }
+    .t {
+      font-family: "Georgia", serif; font-size: 64px; font-weight: 700;
+      color: #FBBF24; text-align: center;
+    }
+    .s {
+      font-family: "Montserrat", sans-serif; font-size: 32px; color: #E2E8F0;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+  </style>
+  <div id="root" data-composition-id="scene2_final" data-width="1080" data-height="1920">
+    <div id="t" class="t">Continua na Parte 2</div>
+    <div class="s">Siga para não perder o próximo capítulo</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#t", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35 }, 0.05);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene2_final"] = tl;
+  </script>
+</template>

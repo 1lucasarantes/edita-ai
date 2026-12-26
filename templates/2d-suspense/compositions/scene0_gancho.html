@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .warn {
+      position: absolute; top: 340px; left: 90px; width: 900px; text-align: center;
+      font-family: "JetBrains Mono", "Consolas", monospace;
+      font-size: 32px; color: #FF3B30; letter-spacing: 0.12em;
+      text-shadow: 0 0 18px rgba(255, 59, 48, 0.6);
+    }
+  </style>
+  <div id="root" data-composition-id="scene0_gancho" data-width="1080" data-height="1920">
+    <div id="warn" class="warn">ARQUIVO ENCONTRADO • 03:17</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#warn", { opacity: 0.85 }, { opacity: 1, duration: 0.4 }, 0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene0_gancho"] = tl;
+  </script>
+</template>

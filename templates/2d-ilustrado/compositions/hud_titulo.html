@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .title-box {
+      position: absolute; top: 68px; left: 72px; right: 72px;
+      text-align: center;
+      font-family: "Georgia", "Playfair Display", serif;
+      font-weight: 700; font-size: 56px; color: #FEF3C7;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.85);
+      letter-spacing: 0.02em;
+    }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920">
+    <div id="t" class="title-box">A Carta no Sótão</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#t", { y: 0, opacity: 1 }, { y: 0, opacity: 1, duration: 0.3 }, 0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["hud"] = tl;
+  </script>
+</template>

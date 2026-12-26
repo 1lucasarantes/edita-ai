@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #050505; }
+    .crt-stage {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 42%, #131316 0%, #050505 72%);
+    }
+    .ground {
+      position: absolute; left: 0; right: 0; top: 1320px; height: 2px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+    }
+    .scanlines {
+      position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.24) 3px,
+        rgba(0, 0, 0, 0.24) 4px
+      );
+    }
+    .vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, transparent 56%, rgba(0, 0, 0, 0.72) 100%);
+    }
+    #scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  </style>
+  <div id="root" data-composition-id="stage" data-width="1080" data-height="1920">
+    <div class="crt-stage">
+      <svg id="scene-svg" viewBox="0 0 1080 1920">
+        <!-- Cabana minimalista -->
+        <polygon points="540,680 310,900 770,900" fill="none" stroke="#8C8C94" stroke-width="5"/>
+        <rect x="350" y="900" width="380" height="420" fill="#0B0B0D" stroke="#A1A1AA" stroke-width="5"/>
+        <rect id="win-glow" x="420" y="980" width="110" height="110" fill="#E6B800" opacity="0.72"/>
+        <rect x="580" y="1080" width="90" height="240" fill="#050505" stroke="#D4D4D8" stroke-width="4"/>
+        <!-- Silhueta minimalista (stickman cápsula) -->
+        <g id="actor" transform="translate(210, 1140)">
+          <circle cx="0" cy="0" r="32" fill="#FFFFFF"/>
+          <line x1="0" y1="34" x2="0" y2="112" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
+          <line id="legL" x1="-6" y1="112" x2="-16" y2="178" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+          <line id="legR" x1="6" y1="112" x2="16" y2="178" stroke="#B5B5B5" stroke-width="12" stroke-linecap="round"/>
+        </g>
+        <!-- Entidade com olhos vermelhos (surge depois) -->
+        <g id="entity" transform="translate(860, 1110)" opacity="0">
+          <circle cx="0" cy="0" r="32" fill="#1A1917" stroke="#52525B" stroke-width="2"/>
+          <circle cx="-10" cy="-2" r="4" fill="#FF3B30"/>
+          <circle cx="10" cy="-2" r="4" fill="#FF3B30"/>
+          <line x1="0" y1="34" x2="0" y2="132" stroke="#1A1917" stroke-width="24" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="ground"></div>
+      <div class="scanlines"></div>
+      <div class="vignette"></div>
+    </div>
+  </div>
+  <script type="module">
+    import { TIMELINE } from "./shared/episode_timeline.js";
+    import { crtGlitch } from "./shared/fx.js";
+
+    const actor = document.getElementById("actor");
+    const entity = document.getElementById("entity");
+    const winGlow = document.getElementById("win-glow");
+    const stage = document.querySelector(".crt-stage");
+
+    function renderAt(t) {
+      const walkX = 180 + Math.min(200, t * 22);
+      actor.setAttribute("transform", `translate(${walkX.toFixed(1)}, 1140)`);
+      const flicker = 0.62 + 0.16 * Math.sin(t * 7.5);
+      winGlow.setAttribute("opacity", flicker.toFixed(3));
+
+      const showEntity = t > (TIMELINE.audioEnd * 0.48);
+      entity.setAttribute("opacity", showEntity ? Math.min(1, (t - TIMELINE.audioEnd * 0.48) * 1.4).toFixed(3) : "0");
+
+      const g = crtGlitch(t, TIMELINE.audioEnd * 0.55, 0.35, 12, 17);
+      stage.style.transform = g.active ? `translateX(${g.offsetX}px)` : "none";
+    }
+
+    renderAt(0);
+    window.addEventListener("hf-seek", (e) => renderAt(Number(e.detail?.time ?? 0)));
+    window.__timelines = window.__timelines || {};
+    window.__timelines["stage"] = gsap.timeline({ paused: true });
+  </script>
+</template>

@@ -1,0 +1,21 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .cap {
+      position: absolute; top: 210px; left: 50%; transform: translateX(-50%);
+      padding: 8px 26px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72); border: 2px solid rgba(251, 191, 36, 0.65);
+      font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 26px;
+      color: #FDE68A; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+  </style>
+  <div id="root" data-composition-id="scene0_abertura" data-width="1080" data-height="1920">
+    <div id="k" class="cap">CAPÍTULO I</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#k", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35 }, 0.15);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene0_abertura"] = tl;
+  </script>
+</template>
